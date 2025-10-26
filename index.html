@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ruta del Analista - Excelencia Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Fondo animado tecnológico */
+        .tech-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%);
+        }
+        
+        .tech-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0.08;
+        }
+        
+        .tech-icon {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 100%);
+            border-bottom: 1px solid rgba(0, 150, 255, 0.2);
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d4ff 0%, #2ecc71 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8)); }
+        }
+        
+        .hero-subtitle {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .hero-description {
+            max-width: 950px;
+            margin: 0 auto;
+            font-size: 19px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        .hero-highlight {
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        
+        /* Main Title */
+        .main-title {
+            text-align: center;
+            font-size: 52px;
+            font-weight: bold;
+            margin: 60px 0 20px;
+            background: linear-gradient(135deg, #fff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+        }
+        
+        .main-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 60px;
+        }
+        
+        /* Path Container */
+        .path-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px 120px;
+            position: relative;
+        }
+        
+        /* Estructura del camino */
+        .path-row {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-bottom: 150px;
+            position: relative;
+        }
+        
+        .path-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* Conectores del camino */
+        .path-connector {
+            position: absolute;
+            background: linear-gradient(180deg, 
+                rgba(46, 204, 113, 0.6) 0%, 
+                rgba(243, 156, 18, 0.6) 50%,
+                rgba(52, 152, 219, 0.6) 100%);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* Conector vertical entre nivel 1 y 2 */
+        .connector-vertical-1 {
+            width: 4px;
+            height: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -135px;
+        }
+        
+        /* Conector horizontal entre columnas */
+        .connector-horizontal {
+            height: 4px;
+            width: 150px;
+            top: 50%;
+            left: calc(50% + 200px);
+            transform: translateY(-50%);
+        }
+        
+        /* Conector vertical final hacia la meta */
+        .connector-vertical-2 {
+            width: 4px;
+            height: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -135px;
+        }
+        
+        /* Isla flotante */
+        .island {
+            position: relative;
+            perspective: 1000px;
+            width: 450px;
+        }
+        
+        .island-platform {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: floatIsland 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatIsland {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .island-platform::before {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 60px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, transparent 70%);
+            filter: blur(15px);
+            z-index: -1;
+        }
+        
+        .island:nth-child(1) .island-platform { animation-delay: 0s; }
+        .island:nth-child(2) .island-platform { animation-delay: 1.5s; }
+        
+        .island-platform:hover {
+            transform: translateY(-30px) scale(1.03);
+            box-shadow: 
+                0 40px 100px rgba(0, 212, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .island.level-1 .island-platform:hover {
+            border-color: #2ecc71;
+            box-shadow: 0 40px 100px rgba(46, 204, 113, 0.5);
+        }
+        
+        .island.level-2 .island-platform:hover {
+            border-color: #f39c12;
+            box-shadow: 0 40px 100px rgba(243, 156, 18, 0.5);
+        }
+        
+        .island.level-3 .island-platform:hover {
+            border-color: #e67e22;
+            box-shadow: 0 40px 100px rgba(230, 126, 34, 0.5);
+        }
+        
+        .island.level-4 .island-platform:hover {
+            border-color: #3498db;
+            box-shadow: 0 40px 100px rgba(52, 152, 219, 0.5);
+        }
+        
+        /* Número de nivel */
+        .island-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .island-number::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0; }
+        }
+        
+        .level-1 .island-number {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .level-1 .island-number::after {
+            border-color: #2ecc71;
+        }
+        
+        .level-2 .island-number {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .level-2 .island-number::after {
+            border-color: #f39c12;
+        }
+        
+        .level-3 .island-number {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+        }
+        
+        .level-3 .island-number::after {
+            border-color: #e67e22;
+        }
+        
+        .level-4 .island-number {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .level-4 .island-number::after {
+            border-color: #3498db;
+        }
+        
+        /* Contenido de la isla */
+        .island-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            text-align: center;
+        }
+        
+        .island-duration {
+            font-size: 14px;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .island-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .island-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            text-align: left;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            margin-top: 0;
+        }
+        
+        .island-platform:hover .island-description {
+            opacity: 1;
+            max-height: 800px;
+            margin-top: 20px;
+        }
+        
+        .island-description strong {
+            color: #00d4ff;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .island-description p {
+            margin-bottom: 12px;
+        }
+        
+        /* Meta Section */
+        .goal-section {
+            text-align: center;
+            padding: 0 20px 100px;
+            position: relative;
+        }
+        
+        .goal-island {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 165, 0, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border: 3px solid #FFD700;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 30px 80px rgba(255, 215, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: floatIsland 6s ease-in-out infinite;
+        }
+        
+        .goal-icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+        }
+        
+        .goal-title {
+            font-size: 38px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+        }
+        
+        .goal-description {
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .path-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 80px;
+            }
+            
+            .island {
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            .connector-horizontal {
+                display: none;
+            }
+            
+            .connector-vertical-1,
+            .connector-vertical-2 {
+                height: 60px;
+                bottom: -70px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 22px;
+            }
+            
+            .hero-description {
+                font-size: 17px;
+            }
+            
+            .main-title {
+                font-size: 36px;
+            }
+            
+            .island-platform {
+                min-height: 380px;
+                padding: 30px 20px;
+            }
+            
+            .path-container {
+                padding: 60px 20px 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo tecnológico -->
+    <div class="tech-background"></div>
+    <div class="tech-icons">
+        <div class="tech-icon" style="top: 10%; left: 5%;">📊</div>
+        <div class="tech-icon" style="top: 20%; right: 10%;">📈</div>
+        <div class="tech-icon" style="top: 50%; left: 15%;">💻</div>
+        <div class="tech-icon" style="top: 70%; right: 5%;">🤖</div>
+        <div class="tech-icon" style="top: 40%; right: 20%;">📉</div>
+        <div class="tech-icon" style="top: 60%; left: 8%;">🔍</div>
+        <div class="tech-icon" style="top: 30%; left: 25%;">⚡</div>
+        <div class="tech-icon" style="top: 80%; right: 15%;">💡</div>
+        <div class="tech-icon" style="top: 15%; left: 40%;">🎯</div>
+        <div class="tech-icon" style="top: 65%; right: 35%;">🚀</div>
+    </div>
+    
+    <div class="content-wrapper">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="hero-title">¡De Usuario Básico a Analista Estrella: Tu Ascenso Comienza Aquí!</h1>
+            <h2 class="hero-subtitle">Bienvenido a Excelencia Academy</h2>
+            <p class="hero-description">
+                En República Dominicana, <span class="hero-highlight">las empresas están desesperadas por analistas de datos capacitados</span>. Mientras miles compiten por puestos básicos con salarios limitados, los profesionales que dominan análisis de datos están ganando <span class="hero-highlight">3 veces más</span> y recibiendo múltiples ofertas laborales.<br><br>
+                
+                La transformación digital llegó a RD, pero <span class="hero-highlight">el talento no se encuentra</span>. Las compañías buscan personas que conviertan números en decisiones, que automaticen procesos y presenten resultados de forma impactante.<br><br>
+                
+                <strong style="font-size: 21px; color: #00d4ff;">No te vendemos certificados; te vendemos el dominio real que te consigue el ascenso.</strong><br><br>
+                
+                Hemos diseñado cuatro diplomados intensivos que te llevan desde el miedo a las fórmulas hasta convertirte en el analista que toda empresa dominicana necesita contratar urgentemente. Tu momento de destacar es AHORA.
+            </p>
+        </div>
+        
+        <!-- Main Title -->
+        <h1 class="main-title">LA RUTA DEL ANALISTA</h1>
+        <p class="main-subtitle">Cuatro niveles secuenciales que transforman tu carrera profesional</p>
+        
+        <!-- Path Container -->
+        <div class="path-container">
+            <!-- Fila 1: Niveles 1 y 2 -->
+            <div class="path-row">
+                <!-- Isla 1: Excel Básico-Intermedio -->
+                <div class="island level-1">
+                    <div class="island-platform">
+                        <div class="island-number">1</div>
+                        <div class="island-icon">📊</div>
+                        <h3 class="island-title">Excel Básico-Intermedio</h3>
+                        <p class="island-duration">⏱️ 10 Semanas Intensivas</p>
+                        <div class="island-description">
+                            <strong>Dominio de la Lógica y los Atajos:</strong>
+                            <p>Dejarás de usar el mouse y dominarás el teclado como profesional. Aprende las 5 fórmulas clave (BUSCARV, SI, SUMAR.SI.CONJUNTO) para automatizar clasificaciones instantáneamente.</p>
+                            
+                            <strong>Proyecto Real:</strong>
+                            <p>• Crearás un sistema automático para clasificar clientes en "Riesgo" o "Premium"<br>
+                            • Diseñarás un Dashboard ejecutivo de una página con filtros dinámicos<br>
+                            • Reportes consolidados en menos de 5 minutos usando Tablas Dinámicas</p>
+                            
+                            <strong>Tu CV que Vende:</strong>
+                            <p>Últimas 2 semanas dedicadas a pulir tu CV con logros medibles (ej: "Reduje 5 horas de trabajo manual con BUSCARX"). Plan de ataque y speech de 60 segundos para negociar tu salario.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conector horizontal -->
+                <div class="path-connector connector-horizontal"></div>
+                
+                <!-- Isla 2: Excel Intermedio-Avanzado -->
+                <div class="island level-2">
+                    <div class="island-platform">
+                        <div class="island-number">2</div>
+                        <div class="island-icon">⚡</div>
+                        <h3 class="island-title">Excel Intermedio-Avanzado</h3>
+                        <p class="island-duration">⏱️ 10 Semanas de Dominio Avanzado</p>
+                        <div class="island-description">
+                            <strong>Power Query (ETL) y Modelado de Datos:</strong>
+                            <p>Aprende a construir un Modelo de Datos sólido con Power Pivot, el primer paso para pensar como Analista de BI. Desarrollarás las primeras Medidas DAX para crear KPIs profesionales.</p>
+                            
+                            <strong>Arquitectura de Datos:</strong>
+                            <p>• Diseño de relaciones entre tablas<br>
+                            • Transformación avanzada de datos (ETL)<br>
+                            • Medidas DAX para indicadores clave de rendimiento<br>
+                            • Dashboards automatizados de alto impacto</p>
+                            
+                            <strong>Simulación Técnica y Networking:</strong>
+                            <p>Practicarás la defensa de tu Modelo de Datos en una entrevista técnica real. Te enseñamos a usar LinkedIn para posicionarte como "Analista BI" listo para ser contratado.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conector vertical hacia la siguiente fila -->
+                <div class="path-connector connector-vertical-1"></div>
+            </div>
+            
+            <!-- Fila 2: Niveles 3 y 4 -->
+            <div class="path-row">
+                <!-- Isla 3: Power BI -->
+                <div class="island level-3">
+                    <div class="island-platform">
+                        <div class="island-number">3</div>
+                        <div class="island-icon">📈</div>
+                        <h3 class="island-title">Power BI</h3>
+                        <p class="island-duration">⏱️ 10 Semanas de Inmersión Total</p>
+                        <div class="island-description">
+                            <strong>El Dominio de DAX Avanzado:</strong>
+                            <p>Aprende la función más poderosa de BI: CALCULATE. Crea métricas complejas como Crecimiento Mensual, Participación de Mercado y Time Intelligence.</p>
+                            
+                            <strong>Proyecto Estrella:</strong>
+                            <p>• Dashboard de Tendencias Financieras que predice desempeño futuro<br>
+                            • Implementación de Seguridad a Nivel de Fila (RLS)<br>
+                            • Publicación profesional con Power BI Service<br>
+                            • Cada gerente solo verá sus propios datos</p>
+                            
+                            <strong>El Portafolio que Contrata:</strong>
+                            <p>Construye un Portafolio de 3 Dashboards de Alto Impacto (ej. Riesgo de Crédito en banca local). Aprende a negociar tu nuevo rango salarial usando tu Portafolio como argumento principal.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conector horizontal -->
+                <div class="path-connector connector-horizontal"></div>
+                
+                <!-- Isla 4: SQL -->
+                <div class="island level-4">
+                    <div class="island-platform">
+                        <div class="island-number">4</div>
+                        <div class="island-icon">🗄️</div>
+                        <h3 class="island-title">Análisis de Datos con SQL</h3>
+                        <p class="island-duration">⏱️ 10 Semanas de Codificación Práctica</p>
+                        <div class="island-description">
+                            <strong>El Arte de Unir Datos (JOINs):</strong>
+                            <p>Domina el LEFT JOIN para identificar "vacíos" y datos faltantes. Aprende a agrupar y filtrar información a gran escala. Resolverás: ¿Qué clientes no han comprado en 6 meses?</p>
+                            
+                            <strong>Consultas Avanzadas y Optimización:</strong>
+                            <p>• Funciones de Ventana para rankings y acumulados<br>
+                            • CTEs (Common Table Expressions) para consultas complejas<br>
+                            • Optimización de queries para velocidad máxima<br>
+                            • Conexión directa SQL → Power BI con datos en tiempo real</p>
+                            
+                            <strong>La Entrevista de Coding:</strong>
+                            <p>Practicarás las 10 consultas SQL más preguntadas en entrevistas técnicas. Guía completa de headhunters especializados en roles de Ingeniería de Datos en RD.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conector vertical hacia la meta -->
+                <div class="path-connector connector-vertical-2"></div>
+            </div>
+        </div>
+        
+        <!-- Goal Section -->
+        <div class="goal-section">
+            <div class="goal-island">
+                <div class="goal-icon">🏆</div>
+                <h2 class="goal-title">¡FELICIDADES, ANALISTA DE DATOS!</h2>
+                <p class="goal-description">
+                    <strong>LO LOGRASTE.</strong> Has completado los 4 diplomados y ahora dominas el stack tecnológico completo que las empresas dominicanas están pagando entre <strong>RD$60,000 y RD$150,000 mensuales</strong>.<br><br>
+                    
+                    Ya no eres un usuario básico. Eres el <strong>analista estrella</strong> que automatiza procesos, toma decisiones basadas en datos y presenta resultados que impactan la estrategia empresarial.<br><br>
+                    
+                    Tu portafolio, tu CV optimizado y tu dominio técnico te abren las puertas a los mejores puestos. <strong>El ascenso que buscabas ahora es tu realidad.</strong> 🚀✨
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Animación de iconos flotantes
+        const techIcons = document.querySelectorAll('.tech-icon');
+        techIcons.forEach((icon, index) => {
+            icon.style.animationDelay = `${index * 0.5}s`;
+            icon.style.animationDuration = `${15 + Math.random() * 10}s`;
+        });
+    </script>
+</body>
+</html>
